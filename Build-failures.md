@@ -1,0 +1,85 @@
+This page tracks different build failures.
+
+## ivmarkov/rust-esp32-std-hello
+
+### Windows x64
+
+- command: cargo +esp build
+
+```
+error: failed to run custom build command for `esp-idf-sys v0.20.5`
+
+Caused by:
+  process didn't exit successfully: `C:\projects\rust-esp32-std-hello\target\debug\build\esp-idf-sys-b17690805dfb89e3\build-script-build` (exit code: 1)
+  --- stdout
+  Found compatible PlatformIO Core 5.2.0 -> C:\.platformio\penv\Scripts\platformio.exe
+  cargo:rerun-if-changed=.\patches\master_missing_xtensa_atomics_fix.diff
+  cargo:rerun-if-changed=.\patches\missing_xtensa_atomics_fix.diff
+  cargo:rerun-if-changed=.\patches\ping_setsockopt_fix.diff
+  cargo:rerun-if-changed=.\patches\pthread_destructor_fix.diff
+  cargo:rerun-if-changed=C:\projects\rust-esp32-std-hello\.\sdkconfig.defaults
+  cargo:rerun-if-changed=C:\projects\rust-esp32-std-hello\.\sdkconfig.defaults.esp32s2
+  Warning! Ignore unknown configuration option `patches` in section [env]
+  Processing debug (board: esp32cam; platform: espressif32; framework: espidf)
+  --------------------------------------------------------------------------------
+  Verbose mode can be enabled via `-v, --verbose` option
+  CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32cam.html
+  PLATFORM: Espressif 32 (3.2.0) > AI Thinker ESP32-CAM
+  HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+  DEBUG: Current (esp-prog) External (esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+  PACKAGES:
+   - framework-espidf 3.40200.210118 (4.2.0)
+   - tool-cmake 3.16.4
+   - tool-esptoolpy 1.30000.201119 (3.0.0)
+   - tool-idf 1.0.1
+   - tool-mconf 1.4060000.20190628 (406.0.0)
+   - tool-ninja 1.9.0
+   - toolchain-esp32ulp 1.22851.191205 (2.28.51)
+   - toolchain-xtensa32 2.80400.210211 (8.4.0)
+  Reading CMake configuration...
+  LDF: Library Dependency Finder -> http://bit.ly/configure-pio-ldf
+  LDF Modes: Finder ~ chain, Compatibility ~ soft
+  Found 0 compatible libraries
+  Scanning dependencies...
+  No dependencies
+  Building in debug mode
+  Retrieving maximum program size .pio\build\debug\firmware.elf
+  Checking size .pio\build\debug\firmware.elf
+  Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+  RAM:   [          ]   3.2% (used 10412 bytes from 327680 bytes)
+  Flash: [=         ]  14.3% (used 149988 bytes from 1048576 bytes)
+  ========================= [SUCCESS] Took 11.40 seconds =========================
+
+  Environment    Status    Duration
+  -------------  --------  ------------
+  debug          SUCCESS   00:00:11.399
+  ========================= 1 succeeded in 00:00:11.399 =========================
+
+  --- stderr
+  Error: Failed to read '"C:\\projects\\rust-esp32-std-hello\\target\\xtensa-esp32-espidf\\debug\\build\\esp-idf-sys-1151db16d64198a9\\out\\esp-idf\\sdkconfig.debug"'
+
+  Caused by:
+      The system cannot find the file specified. (os error 2)
+```
+
+### macOS M1
+
+- command: cargo +esp build
+
+```
+_IDF_COMP_SPI_FLASH_ENABLED", "-DESP_IDF_COMP_ESP_ADC_CAL_ENABLED", "-target", "xtensa"]
+  error: toolchain 'stable-aarch64-apple-darwin' is not installed
+  Error: Command '"rustup" "run" "stable" "rustfmt" "/Users/georgik/projects/rust-esp32-std-hello/target/xtensa-esp32-espidf/debug/build/esp-idf-sys-6b4e947e2d0197b6/out/bindings.rs"' failed with exit code Some(1).
+```
+
+### Linux x86_64
+
+- command: cargo +esp build
+
+```
+error: process didn't exit successfully: `rustc -vV` (exit status: 1)
+--- stderr
+error: 'rustc' is not installed for the toolchain 'esp'
+note: this is a custom toolchain, which cannot use `rustup component add`
+help: if you built this toolchain from source, and used `rustup toolchain link`, then you may be able to build the component with `x.py`
+``
