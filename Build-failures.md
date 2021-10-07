@@ -5,6 +5,8 @@ This page tracks different build failures.
 ### Windows x64
 
 - command: cargo +esp build
+- .cargo/config.toml: `target = "xtensa-esp32-none-elf"`
+- ESP-IDF: not activated
 
 ```
 error: failed to run custom build command for `esp-idf-sys v0.20.5`
@@ -65,6 +67,8 @@ Caused by:
 ### macOS M1
 
 - command: cargo +esp build
+- .cargo/config.toml: `target = "xtensa-esp32-none-elf"`
+- ESP-IDF: not activated
 
 ```
 _IDF_COMP_SPI_FLASH_ENABLED", "-DESP_IDF_COMP_ESP_ADC_CAL_ENABLED", "-target", "xtensa"]
@@ -75,6 +79,8 @@ _IDF_COMP_SPI_FLASH_ENABLED", "-DESP_IDF_COMP_ESP_ADC_CAL_ENABLED", "-target", "
 ### Linux x86_64
 
 - command: cargo +esp build
+- .cargo/config.toml: `target = "xtensa-esp32-none-elf"`
+- ESP-IDF: not activated
 
 ```
 error: process didn't exit successfully: `rustc -vV` (exit status: 1)
