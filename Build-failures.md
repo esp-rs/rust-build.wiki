@@ -6,7 +6,7 @@ This page tracks different build failures.
 
 - command: cargo +esp build
 - .cargo/config.toml: `target = "xtensa-esp32-none-elf"`
-- ESP-IDF: not activated
+- ESP-IDF: `[not activated | 4.4 ]`
 
 ```
 error: failed to run custom build command for `esp-idf-sys v0.20.5`
