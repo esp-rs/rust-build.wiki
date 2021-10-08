@@ -76,6 +76,15 @@ _IDF_COMP_SPI_FLASH_ENABLED", "-DESP_IDF_COMP_ESP_ADC_CAL_ENABLED", "-target", "
   Error: Command '"rustup" "run" "stable" "rustfmt" "/Users/georgik/projects/rust-esp32-std-hello/target/xtensa-esp32-espidf/debug/build/esp-idf-sys-6b4e947e2d0197b6/out/bindings.rs"' failed with exit code Some(1).
 ```
 
+- root cause: stable toolchain or rustfmt ins stable toolchain not installed
+- fixture:
+
+```
+rustup install stable
+rustup component add rustfmt --toolchain=stable
+```
+
+
 ### Linux x86_64
 
 - command: cargo +esp build
