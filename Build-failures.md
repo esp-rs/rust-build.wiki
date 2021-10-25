@@ -99,7 +99,7 @@ note: this is a custom toolchain, which cannot use `rustup component add`
 help: if you built this toolchain from source, and used `rustup toolchain link`, then you may be able to build the component with `x.py`
 ```
 
-### macOS M1
+### macOS M1 - default Python not installed from Brew
 
 - new user without Python from Brew
 
