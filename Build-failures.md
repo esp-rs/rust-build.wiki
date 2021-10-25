@@ -109,3 +109,18 @@ help: if you built this toolchain from source, and used `rustup toolchain link`,
                ^~~~~~~~~
       1 error generated.
 ```
+
+
+### macOS x86_64 - Monterey 12.0.1
+
+Build fails:
+
+```
+   Compiling cfg-if v1.0.0
+error: could not compile `core`
+
+Caused by:
+  process didn't exit successfully: `rustc --crate-name core --edition=2018 /Users/rust/.rustup/toolchains/esp-1.55.0-dev/lib/rustlib/src/rust/library/core/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts --crate-type lib --emit=dep-info,metadata,link -C opt-level=s -C embed-bitcode=no -C debuginfo=2 -C debug-assertions=on --cfg 'feature="panic_immediate_abort"' -C metadata=3772a7b1b490ef21 -C extra-filename=-3772a7b1b490ef21 --out-dir /Users/rust/rust-build/rust-esp32-std-demo/target/xtensa-esp32-espidf/debug/deps --target xtensa-esp32-espidf -C linker=ldproxy -Z force-unstable-if-unmarked -L dependency=/Users/rust/rust-build/rust-esp32-std-demo/target/xtensa-esp32-espidf/debug/deps -L dependency=/Users/rust/rust-build/rust-esp32-std-demo/target/debug/deps --cap-lints allow` (signal: 6, SIGABRT: process abort signal)
+warning: build failed, waiting for other jobs to finish...
+error: build failed
+```
