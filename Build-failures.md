@@ -98,3 +98,14 @@ error: 'rustc' is not installed for the toolchain 'esp'
 note: this is a custom toolchain, which cannot use `rustup component add`
 help: if you built this toolchain from source, and used `rustup toolchain link`, then you may be able to build the component with `x.py`
 ``
+
+### macOS M1
+
+- new user without Python from Brew
+
+```
+     /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.8/include/python3.8/Python.h:25:10: fatal error: 'stdio.h' file not found
+      #include <stdio.h>
+               ^~~~~~~~~
+      1 error generated.
+```
