@@ -164,3 +164,11 @@ C:\Program Files\Git\usr\bin\link.exe
 ```
 
 - Verification result of PATH impact: none, the build still fails
+
+### OpenSUSE LEAP
+
+```
+error: process didn't exit successfully: `rustc -vV` (exit status: 1)
+--- stderr
+/home/georgik/.rustup/toolchains/esp-1.56.0.1/bin/rustc: /lib64/libm.so.6: version `GLIBC_2.27' not found (required by /home/georgik/.rustup/toolchains/esp-1.56.0.1/lib/librustc_driver-2b0d03d7dda07d0e.so)
+```
