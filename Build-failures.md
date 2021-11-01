@@ -162,3 +162,5 @@ C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Tools\MSVC\14.2
 ```
 C:\Program Files\Git\usr\bin\link.exe
 ```
+
+- Verification result of PATH impact: none, the build still fails
