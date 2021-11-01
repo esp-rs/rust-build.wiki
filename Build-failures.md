@@ -111,6 +111,12 @@ help: if you built this toolchain from source, and used `rustup toolchain link`,
 ```
 
 
+Solution for verification:
+
+-  `xcode-select --install`
+- `softwareupdate --install -a`
+
+
 ### macOS x86_64 - Monterey 12.0.1
 
 Build fails:
