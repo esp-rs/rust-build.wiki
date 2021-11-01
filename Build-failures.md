@@ -151,19 +151,7 @@ error: build failed
 ```
 
 - reason: Missing MSVC C++ - see requirements in README
-- potential issue - using incorrect linker
-
-- Command prompt with activated MSVC
-```
-C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\VC\Tools\MSVC\14.28.29910\bin\HostX64\x64\link.exe
-```
-
-- Command prompt with git
-```
-C:\Program Files\Git\usr\bin\link.exe
-```
-
-- Verification result of PATH impact: none, the build still fails
+- solution: Run Visual Studio Community installer and select components: `MSVC v142 - VS 2019 C++ x64/86 build tools`, `Windows 10 SDK (10.0.19041.0)`
 
 ### OpenSUSE LEAP
 
