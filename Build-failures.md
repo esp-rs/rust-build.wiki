@@ -116,6 +116,8 @@ Solution for verification:
 -  `xcode-select --install`
 - `softwareupdate --install -a`
 
+Verification result: failed, no change
+
 
 ### macOS x86_64 - Monterey 12.0.1
 
@@ -130,3 +132,22 @@ Caused by:
 warning: build failed, waiting for other jobs to finish...
 error: build failed
 ```
+
+### Windows x64
+
+```
+  Compiling cc v1.0.69
+error: linker `link.exe` not found
+  |
+  = note: The system cannot find the file specified. (os error 2)
+
+note: the msvc targets depend on the msvc linker but `link.exe` was not found
+
+note: please ensure that VS 2013, VS 2015, VS 2017 or VS 2019 was installed with the Visual C++ option
+
+error: could not compile `compiler_builtins` due to previous error
+warning: build failed, waiting for other jobs to finish...
+error: build failed
+```
+
+- reason: Missing MSVC C++ - see requirements in README
