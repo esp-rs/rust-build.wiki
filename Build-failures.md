@@ -4,7 +4,7 @@ This page tracks different build failures.
 
 ### Windows x64
 
-- status: :white_check_mark:
+- status: :heavy_check_mark:
 - command: cargo +esp build
 - .cargo/config.toml: `target = "xtensa-esp32-none-elf"`
 - ESP-IDF: `[not activated | 4.4 ]`
