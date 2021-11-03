@@ -91,6 +91,7 @@ rustup component add rustfmt --toolchain=stable
 
 ### Linux x86_64
 
+- status: :question:
 - command: cargo +esp build
 - .cargo/config.toml: `target = "xtensa-esp32-none-elf"`
 - ESP-IDF: not activated
@@ -105,6 +106,7 @@ help: if you built this toolchain from source, and used `rustup toolchain link`,
 
 ### macOS M1 - default Python not installed from Brew
 
+- status: :question:
 - new user without Python from Brew
 
 ```
