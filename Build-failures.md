@@ -127,6 +127,7 @@ Verification result: failed, no change
 
 ### macOS x86_64 - Monterey 12.0.1
 
+- status: :question:
 Build fails:
 
 ```
@@ -138,6 +139,10 @@ Caused by:
 warning: build failed, waiting for other jobs to finish...
 error: build failed
 ```
+
+Issues:
+- https://github.com/esp-rs/rust-build/issues/15
+- https://github.com/rust-lang/cargo/issues/10022
 
 ### Windows x64
 
