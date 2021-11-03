@@ -162,3 +162,19 @@ error: process didn't exit successfully: `rustc -vV` (exit status: 1)
 --- stderr
 /home/georgik/.rustup/toolchains/esp-1.56.0.1/bin/rustc: /lib64/libm.so.6: version `GLIBC_2.27' not found (required by /home/georgik/.rustup/toolchains/esp-1.56.0.1/lib/librustc_driver-2b0d03d7dda07d0e.so)
 ```
+
+### Windows x64 - ldproxy error - xtensa-esp32s2-espidf
+
+```
+  = note: Running ldproxy
+          Error: Linker C:\.platformio\packages\toolchain-xtensa32s2\bin\xtensa-esp32s2-elf-gcc.EXE failed: exit code: 1
+          STDERR OUTPUT:
+          xtensa-esp32s2-elf-gcc.EXE: error: CreateProcess: No such file or directory
+
+
+
+warning: `rust-esp32-std-demo` (bin "rust-esp32-std-demo") generated 2 warnings
+```
+
+- solution: move the project to shorter path
+- note: enabling Long Paths on Windows does not solve the problem, for some unknown reason pio build ignores it
