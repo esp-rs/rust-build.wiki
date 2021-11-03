@@ -4,7 +4,7 @@ This page tracks different build failures.
 
 ### Windows x64
 
-- [x] status
+- status: :white_check_mark:
 - command: cargo +esp build
 - .cargo/config.toml: `target = "xtensa-esp32-none-elf"`
 - ESP-IDF: `[not activated | 4.4 ]`
@@ -69,6 +69,7 @@ Caused by:
 
 ### macOS M1, Linux x86_64 OpenSUSE
 
+- status: :white_check_mark:
 - command: cargo +esp build
 - .cargo/config.toml: `target = "xtensa-esp32-none-elf"`
 - ESP-IDF: not activated
@@ -138,6 +139,7 @@ error: build failed
 
 ### Windows x64
 
+- status: :white_check_mark:
 ```
   Compiling cc v1.0.69
 error: linker `link.exe` not found
@@ -166,6 +168,7 @@ error: process didn't exit successfully: `rustc -vV` (exit status: 1)
 
 ### Windows x64 - ldproxy error - xtensa-esp32s2-espidf
 
+- status: :white_check_mark:
 ```
   = note: Running ldproxy
           Error: Linker C:\.platformio\packages\toolchain-xtensa32s2\bin\xtensa-esp32s2-elf-gcc.EXE failed: exit code: 1
