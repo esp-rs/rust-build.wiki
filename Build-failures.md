@@ -64,6 +64,8 @@ Caused by:
       The system cannot find the file specified. (os error 2)
 ```
 
+- solution: delete `C:\.platformio` and restart the build
+
 ### macOS M1, Linux x86_64 OpenSUSE
 
 - command: cargo +esp build
