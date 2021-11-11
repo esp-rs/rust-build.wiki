@@ -217,3 +217,13 @@ ff7f" "-Wl,--gc-sections" "-no-pie" "-nodefaultlibs"
           thread 'main' panicked at 'Cannot locate argument '--ldproxy-linker <linker>'', /Users/georgik/.cargo/registry/src/github.com-1ecc6299db9ec823/ldproxy-0.2.1/src/main.rs:44:13
           note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
+
+# Windows 11 - unable to find Python after update - native build
+
+```
+  error: components/xtensa/stdatomic.c: patch does not apply
+  Error: Failed to locate python. Is python installed and in your $PATH?
+
+  Caused by:
+      The system cannot find the file specified. (os error 2)
+```
