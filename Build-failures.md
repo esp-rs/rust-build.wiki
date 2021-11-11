@@ -190,3 +190,21 @@ warning: `rust-esp32-std-demo` (bin "rust-esp32-std-demo") generated 2 warnings
 
 - solution: move the project to shorter path
 - note: enabling Long Paths on Windows does not solve the problem, for some unknown reason pio build ignores it
+
+# macOS M1 - greenlet dependency failure - native build
+
+```
+    building 'greenlet._greenlet' extension
+      creating build/temp.macosx-12-arm64-3.9
+      creating build/temp.macosx-12-arm64-3.9/src
+      creating build/temp.macosx-12-arm64-3.9/src/greenlet
+      clang -Wno-unused-result -Wsign-compare -Wunreachable-code -fno-common -dynamic -DNDEBUG -g -fwrapv -O3 -Wall -I/opt/homebrew/include -I/opt/homebrew/opt/openssl@1.1/include -I/opt/homebrew/opt/sqlite/include -I/Users/georgik/projects/rustzx-esp32/.espressif/python_env/idf4.3_py3.9_env/include -I/opt/homebrew/opt/python@3.9/Frameworks/Python.framework/Versions/3.9/include/python3.9 -c src/greenlet/greenlet.c -o build/temp.macosx-12-arm64-3.9/src/greenlet/greenlet.o
+      In file included from src/greenlet/greenlet.c:11:
+      In file included from src/greenlet/greenlet.h:8:
+      /opt/homebrew/opt/python@3.9/Frameworks/Python.framework/Versions/3.9/include/python3.9/Python.h:25:10: fatal error: 'stdio.h' file not found
+      #include <stdio.h>
+               ^~~~~~~~~
+      1 error generated.
+      error: command '/Users/georgik/.espressif/tools/xtensa-esp32-elf-clang/esp-12.0.1-20210823-aarch64-apple-darwin/bin/clang' failed with exit code 1
+      ----------------------------------------
+```
