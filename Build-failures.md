@@ -208,3 +208,12 @@ warning: `rust-esp32-std-demo` (bin "rust-esp32-std-demo") generated 2 warnings
       error: command '/Users/georgik/.espressif/tools/xtensa-esp32-elf-clang/esp-12.0.1-20210823-aarch64-apple-darwin/bin/clang' failed with exit code 1
       ----------------------------------------
 ```
+
+# macOS M1 - cannot locate ldproxy linker - pio build
+
+```
+ff7f" "-Wl,--gc-sections" "-no-pie" "-nodefaultlibs"
+  = note: Running ldproxy
+          thread 'main' panicked at 'Cannot locate argument '--ldproxy-linker <linker>'', /Users/georgik/.cargo/registry/src/github.com-1ecc6299db9ec823/ldproxy-0.2.1/src/main.rs:44:13
+          note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
