@@ -218,6 +218,8 @@ ff7f" "-Wl,--gc-sections" "-no-pie" "-nodefaultlibs"
           note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
+- reason: missing build.rs
+
 # Windows 11 - unable to find Python after update - native build
 
 ```
@@ -227,3 +229,5 @@ ff7f" "-Wl,--gc-sections" "-no-pie" "-nodefaultlibs"
   Caused by:
       The system cannot find the file specified. (os error 2)
 ```
+
+- solution: Uninstall Python from Microsoft Store and install new version from the store. Clean/repair of installed Python does not help
