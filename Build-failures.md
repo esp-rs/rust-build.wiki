@@ -231,3 +231,17 @@ ff7f" "-Wl,--gc-sections" "-no-pie" "-nodefaultlibs"
 ```
 
 - solution: Uninstall Python from Microsoft Store and install new version from the store. Clean/repair of installed Python does not help
+
+
+# Windows 11 - can't find crate for `core` 
+
+```
+error[E0463]: can't find crate for `core`
+  |
+  = note: the `xtensa-esp32s3-espidf` target may not be installed
+  = help: consider downloading the target with `rustup target add xtensa-esp32s3-espidf`
+  = help: consider building the standard library from source with `cargo build -Zbuild-std`
+```
+
+- reason: missing toolchain nightly
+- solution: `rustup install nightly`
