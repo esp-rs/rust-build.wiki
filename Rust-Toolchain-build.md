@@ -4,3 +4,9 @@ Commands:
 python3 src/bootstrap/configure.py  --experimental-targets=Xtensa --enable-extended --tools=clippy,rustfmt --dist-compression-formats='xz'
 python3 x.py dist --stage 2
 ```
+
+Testing:
+
+```
+./test-rust-toolchain.sh --toolchain-version 1.57.0.0
+```
