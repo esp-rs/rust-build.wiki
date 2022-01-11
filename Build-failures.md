@@ -249,7 +249,7 @@ error[E0463]: can't find crate for `core`
 
 # Windows 11 - git submodule long path problem 
 
-- 82 characters + /.embuild/espressif/esp-idf-release/v4.4
+- 82 characters base path + 41 characters of embuild path: /.embuild/espressif/esp-idf-release/v4.4
 - discovered also for 52 characters
 - path `C:\projects\test-rust-123456789012345678901234567890123456789012345678901234567890`
 - error:
