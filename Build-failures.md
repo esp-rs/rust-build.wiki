@@ -247,8 +247,10 @@ error[E0463]: can't find crate for `core`
 - solution: `rustup install nightly`
 
 
-# Windows 11 - git submodule long path problem - 82 characters + .embuild
+# Windows 11 - git submodule long path problem 
 
+- 82 characters + .embuild
+- discovered also for 52 characters
 - path `C:\projects\test-rust-123456789012345678901234567890123456789012345678901234567890`
 - error:
 
