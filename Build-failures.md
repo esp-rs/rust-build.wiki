@@ -245,3 +245,33 @@ error[E0463]: can't find crate for `core`
 
 - reason: missing toolchain nightly
 - solution: `rustup install nightly`
+
+
+# Windows 11 - git submodule long path problem - 82 characters + .embuild
+
+- path `C:\projects\test-rust-123456789012345678901234567890123456789012345678901234567890`
+- error:
+
+```
+   * branch            9a8d34d8f698cad2c9468468b473e26a3dda51b9 -> FETCH_HEAD
+  From https://github.com/espressif/tinyusb
+   * branch              c4badd394eda18199c0196ed0be1e2d635f0a5f6 -> FETCH_HEAD
+  fatal: No names found, cannot describe anything.
+  fatal: No names found, cannot describe anything.
+  fatal: No names found, cannot describe anything.
+  fatal: No names found, cannot describe anything.
+  fatal: No names found, cannot describe anything.
+  CMake Warning in C:/projects/test-rust-123456789012345678901234567890123456789012345678901234567890/.embuild/espressif/esp-idf-release/v4.4/components/mbedtls/mbedtls/library/CMakeLists.txt:
+    The object file directory
+
+      C:/projects/test-rust-123456789012345678901234567890123456789012345678901234567890/target/xtensa-esp32-espidf/debug/build/esp-idf-sys-78f01fe1c17c1531/out/build/esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/./
+
+    has 221 characters.  The maximum full path to an object file is 250
+    characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+      __/__/port/aes/esp_aes_common.c.obj
+
+    cannot be safely placed under this directory.  The build may not work
+    correctly.
+
+```
