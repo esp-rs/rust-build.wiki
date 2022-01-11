@@ -277,3 +277,29 @@ error[E0463]: can't find crate for `core`
     correctly.
 
 ```
+
+# Windows 11 - could not install esp-idf - native build
+
+```
+PS C:\Users\User\Desktop\rust-esp32-std-demo> cargo build --features native
+   Compiling esp-idf-sys v0.29.1
+error: failed to run custom build command for `esp-idf-sys v0.29.1`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\User\Desktop\rust-esp32-std-demo\target\debug\build\esp-idf-sys-c4fbb40ab7323a68\build-script-build` (exit code: 1)
+  --- stdout
+  cargo:rerun-if-env-changed=ESP_IDF_TOOLS_INSTALL_DIR
+  cargo:rerun-if-env-changed=ESP_IDF_VERSION
+  cargo:rerun-if-env-changed=ESP_IDF_REPOSITORY
+  cargo:rerun-if-env-changed=ESP_IDF_SDKCONFIG_DEFAULTS
+  cargo:rerun-if-env-changed=ESP_IDF_SDKCONFIG
+  cargo:rerun-if-env-changed=MCU
+  PATH=C:\Users\User\Desktop\rust-esp32-std-demo\.embuild\espressif\esp-idf-v4.3.1\tools;%PATH%
+
+  --- stderr
+  Error: Could not install esp-idf
+
+  Caused by:
+      Command '"python" "C:\\Users\\User\\Desktop\\rust-esp32-std-demo\\.embuild\\espressif\\esp-idf-v4.3.1\\tools\\idf_tools.py" "--idf-path" "C:\\Users\\User\\Desktop\\rust-esp32-std-demo\\.embuild\\espressif\\esp-idf-v4.3.1" "--quiet" "--non-interactive" "install-python-env"' failed with exit code Some(1).
+
+```
