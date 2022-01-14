@@ -15,5 +15,5 @@ Testing:
 ## Aarch64-unknown-gnu-linux
 
 ```
-apt-get install pkg-config libssl-dev libudev-dev
+apt-get install pkg-config libssl-dev libudev-dev python3-virtualenv
 ```
