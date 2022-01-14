@@ -10,3 +10,10 @@ Testing:
 ```
 ./test-rust-toolchain.sh --toolchain-version 1.57.0.0
 ```
+
+
+## Aarch64-unknown-gnu-linux
+
+```
+apt-get install pkg-config libssl-dev
+```
