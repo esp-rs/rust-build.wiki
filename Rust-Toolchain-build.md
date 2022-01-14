@@ -14,6 +14,8 @@ Testing:
 
 ## Aarch64-unknown-gnu-linux
 
+- Ubuntu 18
+
 ```
-apt-get install pkg-config libssl-dev libudev-dev python3-virtualenv
+apt-get install pkg-config libssl-dev libudev-dev python3-virtualenv python3-dev python python-dev
 ```
