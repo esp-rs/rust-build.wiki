@@ -8,12 +8,12 @@ python3 x.py dist --stage 2
 Testing:
 
 ```
-./test-rust-toolchain.sh --toolchain-version 1.57.0.0
+./test-rust-toolchain.sh --toolchain-version 1.58.0.0
 ```
 
 
 ## Aarch64-unknown-gnu-linux
 
 ```
-apt-get install pkg-config libssl-dev
+apt-get install pkg-config libssl-dev libudev-dev
 ```
