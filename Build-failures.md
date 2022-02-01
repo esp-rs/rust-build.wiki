@@ -303,3 +303,62 @@ Caused by:
       Command '"python" "C:\\Users\\User\\Desktop\\rust-esp32-std-demo\\.embuild\\espressif\\esp-idf-v4.3.1\\tools\\idf_tools.py" "--idf-path" "C:\\Users\\User\\Desktop\\rust-esp32-std-demo\\.embuild\\espressif\\esp-idf-v4.3.1" "--quiet" "--non-interactive" "install-python-env"' failed with exit code Some(1).
 
 ```
+
+# Windows 10 -  inline assembly is not stable yet on this architecture
+
+```
+error[E0658]: inline assembly is not stable yet on this architecture                                                      --> C:\Users\JurajSadel\.cargo\registry\src\github.com-1ecc6299db9ec823\esp-idf-hal-0.32.5\src\cpu.rs:43:9               |                                                                                                                    43 |         asm!("rsr.prid {0}", "extui {0},{0},13,1", out(reg) core);                                                    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                                                     |                                                                                                                       = note: see issue #72016 <https://github.com/rust-lang/rust/issues/72016> for more information                          = help: add `#![feature(asm_experimental_arch)]` to the crate attributes to enable 
+```
+
+# Linux aarch64 and Windows 10 - cmake error
+
+```
+ --- stderr
+  CMake Warning:
+    Manually-specified variables were not used by the project:
+
+      CMAKE_TOOLCHAIN_FILE
+
+
+  make: warning: -j4 forced in submake: resetting jobserver mode.
+  CMake Error: The source "/home/jurajsadel/rust-esp32-std-demo/.embuild/espressif/esp-idf-v4.3.2/components/bootloader/subproject/CMakeLists.txt" does not match the source "/home/jurajsadel/rust-esp32-std-demo/.embuild/espressif/esp-idf-release/v4.4/components/bootloader/subproject/CMakeLists.txt" used to generate cache.  Re-run cmake with a different source directory.
+  make[2]: *** [CMakeFiles/bootloader.dir/build.make:94: bootloader-prefix/src/bootloader-stamp/bootloader-configure] Error 1
+  make[1]: *** [CMakeFiles/Makefile2:1801: CMakeFiles/bootloader.dir/all] Error 2
+  make[1]: *** Waiting for unfinished jobs....
+  make: *** [Makefile:136: all] Error 2
+  thread 'main' panicked at '
+  command did not execute successfully, got: exit status: 2
+
+  build script failed, must exit now', /home/jurajsadel/.cargo/registry/src/github.com-1ecc6299db9ec823/cmake-0.1.48/src/lib.rs:975:5
+```
+
+# Linux aarch64 ESP_IDF_VERSION-release/v4.4 - cannot find type `TcpStream` in this scope
+
+```
+   --> src/main.rs:652:47
+    |
+652 |             async fn echo(stream: smol::Async<TcpStream>) -> smol::io::Result<()> {
+    |                                               ^^^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+525 |     use crate::TcpStream;
+    |
+525 |     use std::net::TcpStream;
+    |
+
+error[E0412]: cannot find type `TcpListener` in this scope
+   --> src/main.rs:658:42
+    |
+658 |             let listener = smol::Async::<TcpListener>::bind(([0, 0, 0, 0], 8081))?;
+    |                                          ^^^^^^^^^^^ not found in this scope
+    |
+help: consider importing one of these items
+    |
+525 |     use crate::TcpListener;
+    |
+525 |     use std::net::TcpListener;
+    |
+```
+
+
