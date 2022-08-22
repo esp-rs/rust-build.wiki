@@ -1,0 +1,38 @@
+# Build and release process for Rust toolchain with Xtensa support
+
+Repository esp-rs/rust build contains script and tools for building, installing and testing custom build of Rust toolchain for Xtensa.
+
+## Preparing new release
+
+Before beginning preparetion for new release create branch `build/X.Y.Z.W` where `X.Y.Z` matches Rust release number and `W` is build number assigned by esp-rs. `W` has tendency to be in randge 0-2 during one release.
+
+On the branch change all version numbers from previous release to new on using replace function (e.g. in VS Code). Examples of replace: `1.63.0.1 -> 1.64.0.0`. Commit files including CI files to the branch.
+
+## Building release
+
+All build operations must be performed on custom runners, because of large storage required by the build process. Check Settings that all runners are online.
+
+Perform custom dispatch. Change branch to `build/X.Y.Z.W`, change *Branch of rust-build to us* to `build/X.Y.Z.W`:
+
+* https://github.com/esp-rs/rust-build/actions/workflows/build-rust-aarch64-unknown-linux-gnu-self-hosted-dispatch.yaml
+* https://github.com/esp-rs/rust-build/actions/workflows/build-rust-aarch64-apple-darwin-self-hosted-dispatch.yaml
+* https://github.com/esp-rs/rust-build/actions/workflows/build-rust-x86_64-apple-darwin-self-hosted-dispatch.yaml
+* https://github.com/esp-rs/rust-build/actions/workflows/build-rust-src-dispatch.yaml
+* https://github.com/esp-rs/rust-build/actions/workflows/build-rust-x86_64-pc-windows-msvc-self-hosted-dispatch.yaml
+* https://github.com/esp-rs/rust-build/actions/workflows/build-rust-x86_64-unknown-linux-gnu-self-hosted-dispatch.yaml
+
+Manually build: x86_64-pc-windows-gnu according to instructions in README of Rust. Use clean machine without MSVC. Repackage dist to .ZIP and upload to Release.
+
+Once all things are in place, upload also installer to releases:
+
+* https://github.com/esp-rs/rust-build/actions/workflows/release-installer-dispatch.yaml
+
+Perform test jobs.
+
+Send notification to Matrix channel about the pre-release.
+
+## Finalization of release (about 2-3 days later)
+
+Edit Release, turn off Pre-release flag and Save
+
+Send notification to Matrix channel about the pre-release. 
