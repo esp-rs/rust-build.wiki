@@ -36,3 +36,11 @@ Send notification to Matrix channel about the pre-release.
 Edit Release, turn off Pre-release flag and Save
 
 Send notification to Matrix channel about the pre-release. 
+
+## Rollback release
+
+Rollback of the release is possible when a significant bug occurs that damages release for all platforms.
+
+First rule: Do not panic. :-) Just mark the release as Pre-release in GitHub releases.
+
+If `build/X.Y.Z.W` branch was already merged to main, change the default version in main to `build/a.b.c.d` where `a.b.c.d` corresponds to previously known working release. E.g. from `build/1.63.0.1` to `build/1.63.0.0`.
