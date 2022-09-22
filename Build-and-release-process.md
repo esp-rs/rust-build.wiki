@@ -8,6 +8,17 @@ Before beginning preparation for a new release create branch `build/X.Y.Z.W` whe
 
 On the branch change all version numbers from the previous release to the new one using replace function (e.g. in VS Code). Examples of replace: `1.63.0.1 -> 1.64.0.0`. Commit files including CI files to the branch.
 
+## Configuration of build environment
+
+Make sure to include sccache to speed up builds. It's recommended to use binary release of sccache.
+
+Following variables must be configured:
+
+```
+export CARGO_INCREMENTAL=0
+export RUSTC_WRAPPER=`which sccache`
+```
+
 ## Building release
 
 All build operations must be performed on custom runners, because of large storage required by the build process. Check Settings that all runners are online.
